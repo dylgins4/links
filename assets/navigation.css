@@ -1,0 +1,26 @@
+html{scroll-padding-top:76px}
+.site-head{position:sticky;top:0;z-index:60;background:#080809;border-bottom:1px solid #27272a;font:500 15px system-ui,sans-serif;color:white}
+body>.site-head{position:fixed;inset:0 0 auto}
+.site-bar{display:flex;align-items:center;gap:30px;max-width:1180px;margin:auto;padding:0 24px;height:68px}
+.site-head a{color:#c3c3c8;text-decoration:none;padding:12px 0}
+.site-head a:hover,.site-head a[aria-current],.site-head .site-name{color:white}
+.site-head a[aria-current]{box-shadow:0 2px #ef4239}
+.site-head .site-name{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:18px;letter-spacing:-.55px;font-weight:700;white-space:nowrap}
+.site-name img{width:30px;height:38px}
+.site-head nav{display:flex;gap:28px}
+.site-head .site-download{background:white;color:#111115;font-weight:650;padding:11px 18px;border-radius:24px}
+.site-head .site-download:hover{background:#eee;color:#111}
+.site-head details{display:none}
+@media(max-width:790px){
+.site-bar{height:62px;padding:0 12px;gap:8px}
+.site-head .site-name{font-size:clamp(14px,4vw,17px);gap:6px}
+.site-name img{width:23px;height:30px}
+.site-head .site-download{font-size:13px;padding:11px 12px}
+.site-bar>nav{display:none}
+.site-head details{display:block}
+.site-head summary{display:grid;place-items:center;width:40px;height:44px;cursor:pointer;list-style:none}
+.site-head summary::-webkit-details-marker{display:none}
+.site-head details nav{position:absolute;inset:100% 0 auto;display:grid;gap:0;background:#09090a;padding:10px 22px 24px;border-bottom:1px solid #343438}
+.site-head details nav a{padding:16px 0}
+}
+@media(max-width:355px){.site-name img{display:none}}

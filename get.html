@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/5c214be88758.png">
-<meta name="theme-color" content="#060606">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta property="og:title" content="Get Smart EV Guides">
 <meta property="og:description" content="EV rescue answers for firefighters, with the manufacturer's source page.">
-<meta property="og:image" content="https://www.smartevguides.com/assets/app-tesla-source-answer.jpg">
+<meta property="og:image" content="https://www.smartevguides.com/assets/screens/model-s-answer.png">
 <!--
   Ad landing page. Meta's Traffic objective won't accept a store URL, so ads point here:
     https://www.smartevguides.com/get?c=<campaign name>
@@ -23,68 +23,25 @@
   The visitor's own store button is shown first and big; the other store is a small link.
   ph.js records app_store_click with the store and the link (which carries the campaign).
 -->
-<style>
-:root{
-  --bg:#060606; --card:#0E0E10; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --text:#F4F2EF; --muted:#9E9992; --red:#E5322B; --red2:#FF4B42;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body{min-height:100dvh;display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
-  background:radial-gradient(60% 40% at 50% 0%,rgba(229,50,43,.16),transparent 70%),var(--bg)}
-main{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.brand{display:flex;align-items:center;gap:12px;margin-top:4px}
-.brand img{width:44px;height:56px;object-fit:contain}
-.brand span{font-weight:800;font-size:20px;letter-spacing:-.02em}
-h1{margin:22px 0 0;font-size:32px;line-height:1.08;letter-spacing:-.035em;font-weight:800}
-h1 em{font-style:normal;color:var(--red2)}
-.sub{margin:12px 0 0;color:var(--muted);font-size:16.5px;line-height:1.45}
-.cta{margin-top:24px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
-.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;
-  padding:18px 22px;border-radius:14px;background:var(--red);color:#fff;
-  box-shadow:0 0 0 1px rgba(255,90,80,.4) inset,0 8px 30px rgba(229,50,43,.35);user-select:none;-webkit-user-select:none}
-.btn:active{transform:scale(.98)}
-.btn svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
-.note{color:var(--muted);font-size:13.5px}
-.other{color:var(--muted);font-size:14.5px}
-.other a{color:var(--text)}
-ul{list-style:none;margin:26px 0 0;padding:0;width:100%;text-align:left;display:flex;flex-direction:column;gap:10px}
-li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;color:#d9d5cf}
-li b{color:var(--text)}
-.shot{margin-top:26px;width:72%;max-width:300px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.shot img{width:100%;height:auto;display:block}
-footer{margin-top:24px;color:#6B6762;font-size:12.5px}
-footer a{color:#9E9992}
-</style>
+<link rel="stylesheet" href="assets/download.css">
 </head>
 <body>
 <main>
-  <div class="brand"><img src="assets/5c214be88758.png" alt="" width="441" height="565"><span>Smart EV Guides</span></div>
-
-  <h1>Ask about the EV on scene.<br><em>Get a direct answer.</em></h1>
-  <p class="sub">Built for firefighters. Ask by voice or text, get the answer, and see the manufacturer's rescue page it came from.</p>
-
-  <div class="cta">
-    <a id="main-btn" class="btn" href="https://apps.apple.com/app/apple-store/id6755702439?pt=128321710&amp;ct=web_get&amp;mt=8">
-      <span id="main-label">Download free</span>
-    </a>
-    <div class="note">Free download &middot; paid subscription for unlimited online lookups</div>
-    <div class="other" id="other"></div>
+  <div class="copy">
+    <a class="brand" href="index.html"><img src="assets/5c214be88758.png" alt="">Smart EV Guides</a>
+    <h1>EV rescue guides<br>for firefighters.</h1>
+    <p>Ask by voice or text. See the answer and the manufacturer’s rescue sheet.</p>
+    <div id="stores">
+      <a id="main-btn" href="https://apps.apple.com/app/apple-store/id6755702439?pt=128321710&amp;ct=web_get&amp;mt=8">App Store</a>
+      <a id="other" href="https://play.google.com/store/apps/details?id=dg.smartev">Google Play</a>
+    </div>
+    <p class="note">Free offline guides. Optional Pro subscription.</p>
+    <div class="scan"><img src="assets/download.svg" alt="QR code for the phone download page">Scan with your phone<br>to get the app.</div>
   </div>
-
-  <ul>
-    <li><b>Offline rescue guides</b>, always free</li>
-    <li><b>Plate or VIN lookup</b> (US and Canada) when the badge is gone &middot; Pro</li>
-    <li><b>EV recalls, ERG revisions and field reports</b> in one feed</li>
-    <li><b>Incident Mode</b>: bigger buttons, a dark screen and source pages first</li>
-  </ul>
-
-  <div class="shot"><img src="assets/app-tesla-source-answer.jpg" alt="Smart EV Guides answer for disabling high voltage on a Tesla Model S, with the highlighted source page" width="591" height="1280"></div>
-
-  <footer><a href="/">smartevguides.com</a> &middot; <a href="privacy.html">Privacy</a> &middot; DAG LLC</footer>
+  <section id="preview" aria-label="App preview"><img src="assets/screens/model-s-answer.png" width="1170" height="2532" fetchpriority="high" alt="Tesla Model S answer with the highlighted manufacturer diagram"></section>
+  <div id="repeat"></div>
 </main>
-
+<footer><a href="index.html">Smart EV Guides</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
 <script>
 (function () {
   // Campaign name from ?c=, lowercase letters, digits and underscores only (Apple's ct= allows 40 chars).
@@ -98,6 +55,8 @@ footer a{color:#9E9992}
   else if (/^reddit_/.test(c)) { src = 'reddit'; }
   var android = 'https://play.google.com/store/apps/details?id=dg.smartev&referrer=' +
     encodeURIComponent('utm_source=' + src + '&utm_medium=' + med + '&utm_campaign=' + c);
+  if (c === 'yt_organic') android = android.replace('paid_video', 'organic');
+  if (c === 'web_qr') android = 'https://play.google.com/store/apps/details?id=dg.smartev&referrer=' + encodeURIComponent('utm_source=website&utm_medium=qr&utm_campaign=web_qr');
   if (c === 'web_get') android = 'https://play.google.com/store/apps/details?id=dg.smartev&referrer=' +
     encodeURIComponent('utm_source=website&utm_medium=get_page&utm_campaign=web_get');
 
@@ -109,29 +68,36 @@ footer a{color:#9E9992}
   var play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.8-.4 1.3v17.8c0 .5.1 1 .4 1.3l10-10.2-10-10.2zm11 11.2l2.6 2.7-11.6 6.6 9-9.3zm0-2L5.6 1.7l11.6 6.6-2.6 2.7zm3.8-2l3.1 1.8c.9.5.9 1.9 0 2.4l-3.1 1.8-2.9-3 2.9-3z"/></svg>';
 
   var btn = document.getElementById('main-btn'), other = document.getElementById('other');
-  if (isAndroid) {
-    btn.href = android;
-    btn.innerHTML = play + '<span>Get it free on Google Play</span>';
-    other.innerHTML = 'On iPhone? <a href="' + ios + '">App Store</a>';
-  } else {
-    btn.href = ios;
-    btn.innerHTML = apple + '<span>Download free on the App Store</span>';
-    other.innerHTML = isApple ? 'On Android? <a href="' + android + '">Google Play</a>'
-                              : 'Also on <a href="' + android + '">Google Play</a>';
+  function badge(a, google) {
+    a.href = google ? android : ios;
+    a.innerHTML = (google ? play : apple) + '<span><small>' +
+      (google ? 'GET IT ON' : 'Download on the') + '</small>' +
+      (google ? 'Google Play' : 'App Store') + '</span>';
   }
-
+  badge(btn, isAndroid);
+  badge(other, !isAndroid);
+  if (isApple || isAndroid) {
+    other.textContent = isAndroid ? 'App Store' : 'Google Play';
+    other.className = 'secondary';
+    var repeat = btn.cloneNode(true);
+    repeat.removeAttribute('id');
+    document.getElementById('repeat').appendChild(repeat);
+  }
   // Tag this visit's analytics with the campaign (ph.js loads below and only runs on smartevguides.com).
   window.__seg_campaign = c;
 })();
 </script>
-<script src="ph.js"></script>
-<script>
-  if (window.posthog && window.__seg_campaign) posthog.register({ campaign: window.__seg_campaign, landing: 'get' });
-</script>
+<script src="ph.js?v=2ecf0f4fd7b4"></script>
+
 <!-- Google tag (Google Ads account), this page only; disclosed in privacy.html#website-analytics.
      Store-button taps are sent as the event app_store_click {store, campaign}; mark it as a conversion in Google Ads later. -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-545Q6FN3"></script>
 <script>
+(function () {
+  if (!['www.smartevguides.com', 'smartevguides.com'].includes(location.hostname) || location.protocol !== 'https:') return;
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-545Q6FN3';
+  document.head.appendChild(tag);
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -141,6 +107,7 @@ footer a{color:#9E9992}
     var store = /apps\.apple\.com/.test(a.href) ? 'ios' : /play\.google\.com/.test(a.href) ? 'android' : '';
     if (store) gtag('event', 'app_store_click', { store: store, campaign: window.__seg_campaign || '' });
   }, true);
+})();
 </script>
 </body>
 </html>

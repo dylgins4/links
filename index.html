@@ -15,11 +15,11 @@
 <meta property="og:title" content="Smart EV Guides — EV emergency response guides for first responders">
 <meta property="og:description" content="Manufacturer emergency response guides for 500+ electric vehicles, searchable by model, plain-language question, or license plate. Offline-first and source-linked, built by a firefighter.">
 <meta property="og:url" content="https://www.smartevguides.com/">
-<meta property="og:image" content="https://www.smartevguides.com/assets/app-offline-catalog.jpg">
+<meta property="og:image" content="https://www.smartevguides.com/assets/offline-home.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Smart EV Guides — EV emergency response guides for first responders">
 <meta name="twitter:description" content="Manufacturer emergency response guides for 500+ electric vehicles, searchable by model, plain-language question, or license plate. Offline-first and source-linked, built by a firefighter.">
-<meta name="twitter:image" content="https://www.smartevguides.com/assets/app-offline-catalog.jpg">
+<meta name="twitter:image" content="https://www.smartevguides.com/assets/offline-home.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
@@ -58,16 +58,9 @@ p{margin:0}
 .btn:hover .arr{transform:translateX(3px)}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(6,6,6,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .brand .lg{width:34px;height:34px;border-radius:9px;background:#000;overflow:hidden;border:1px solid var(--line2);flex:0 0 auto}
 .brand .lg img{width:100%;height:100%;object-fit:contain}
-.nav nav{display:flex;align-items:center;gap:6px}
-.nav nav a.l{text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
-.nav nav a.l:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.nav .btn{padding:9px 16px;font-size:14px;border-radius:10px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding-top:108px;overflow:hidden}
@@ -106,15 +99,14 @@ p{margin:0}
 .node.hot .lb{color:#fff;border-color:rgba(229,50,43,.6);background:rgba(60,12,10,.9)}
 
 /* phone */
-.phone-wrap{position:absolute;left:50%;top:50%;width:300px;height:612px;margin:-306px 0 0 -150px;z-index:5;transform:scale(var(--ps,1));perspective:1200px}
+.phone-wrap{position:absolute;left:50%;top:50%;width:292px;height:612px;margin:-306px 0 0 -146px;z-index:5;transform:scale(var(--ps,1));perspective:1200px}
 .phone-tilt{width:100%;height:100%;transition:transform .6s var(--ease);transform-style:preserve-3d}
 .phone{width:100%;height:100%;border-radius:50px;background:linear-gradient(145deg,#2a2a2d,#0c0c0d 40%,#1b1b1d);padding:9px;
   box-shadow:0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 1.5px rgba(255,255,255,.08),0 50px 120px rgba(0,0,0,.85),0 0 140px rgba(229,50,43,.22);animation:bob 7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.screen{position:relative;width:100%;height:100%;border-radius:41px;background:#F4F1EA;overflow:hidden}
+.screen{position:relative;width:100%;height:100%;border-radius:41px;background:#fff;overflow:hidden}
 .scr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.04);transition:opacity .5s var(--ease),transform .9s var(--ease)}
 .scr.on{opacity:1;transform:none}
-.island{position:absolute;top:9px;left:50%;width:88px;height:26px;margin-left:-44px;background:#000;border-radius:20px;z-index:3}
 .sweep{position:absolute;left:0;right:0;top:-30%;height:30%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,rgba(229,50,43,.10) 70%,rgba(255,90,80,.55) 98%,transparent)}
 .sweep.go{animation:sweep .9s var(--ease)}
 @keyframes sweep{0%{top:-30%;opacity:1}100%{top:105%;opacity:.6}}
@@ -267,7 +259,6 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 @keyframes stageIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 
 @media (max-width:900px){
-  .nav nav a.l{display:none}
   .two,.press{grid-template-columns:1fr}
   .feat{grid-template-columns:1fr 1fr}
   .dept-in{grid-template-columns:1fr}
@@ -292,30 +283,36 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
   .feat,.checks{grid-template-columns:1fr}
   section.blk{padding:80px 0}
   .gal-track img{height:380px}
-  .nav .btn-ghost{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   [data-r]{opacity:1;transform:none}
 }
+.examples{display:none}
+@media(max-width:699px){
+  #stage{display:none}
+  .examples{display:block;position:relative;z-index:1;margin:32px auto 48px;width:min(92%,420px);text-align:center}
+  .examples div{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+  .examples button{font:600 14px system-ui;color:#ddd;background:none;min-height:44px;padding:0 10px;border:0;border-bottom:2px solid transparent}
+  .examples button[aria-pressed=true]{color:white;border-color:#ff4940}
+  .examples img{margin:auto;width:72%;height:auto;border-radius:26px}
+}
 </style>
-<script src="/ph.js" async></script>
+<script src="/ph.js?v=2ecf0f4fd7b4" async></script>
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
 </head>
 <body>
 
 <!-- ===== NAV ===== -->
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="brand"><span class="lg"><img src="assets/5c214be88758.png" alt=""></span>Smart EV Guides</a>
-    <nav>
-      <a class="l" href="#how">How it works</a>
-      <a class="l" href="#features">Features</a>
-      <a class="l" href="#partners">Partners</a>
-      <a class="l" href="#departments">Departments</a>
-      <a class="l" href="support.html">Support</a>
-      <a class="btn btn-ghost" href="#departments">Contact sales</a>
-      <a class="btn btn-red" href="#get">Get the app</a>
-    </nav>
+<header class="site-head" id="nav">
+  <div class="site-bar">
+    <a class="site-name" href="index.html"><img src="assets/5c214be88758.png" alt="">Smart EV Guides</a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="departments.html">Departments</a><a href="support.html">Support</a></nav>
+    <a class="site-download" href="#get">Get the app</a>
+    <details><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <nav aria-label="Mobile"><a href="index.html" aria-current="page">Overview</a><a href="departments.html">Departments</a><a href="support.html">Support</a></nav>
+    </details>
   </div>
 </header>
 
@@ -333,10 +330,19 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
       <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=dg.smartev" target="_blank" rel="noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1z"/><path d="M16.3 15.7L13 12.5v-.2l3.3-3.2.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1-.2z"/><path d="M16.4 15.6L13 12.4 3.6 21.8c.4.4 1 .4 1.7.1l11.1-6.3"/><path d="M16.4 8.8L5.3 2.5c-.7-.4-1.3-.3-1.7.1L13 12.4l3.4-3.6z"/></svg>
         Google Play</a>
-      <a class="btn btn-ghost" href="#departments">For departments <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="departments.html">For departments <span class="arr">→</span></a>
     </div>
   </div>
 
+  <div class="examples">
+    <div role="group" aria-label="Explore the app">
+      <button aria-pressed="true" data-src="offline-home.png">Offline</button>
+      <button aria-pressed="false" data-src="screens/ioniq-5-answer.png">Answer</button>
+      <button aria-pressed="false" data-src="screens/lookup-result.png">Plate / VIN</button>
+      <button aria-pressed="false" data-src="screens/incident-lightning.png">Incident</button>
+    </div>
+    <img src="assets/offline-home.png" width="1170" height="2532" alt="Offline catalog">
+  </div>
   <div class="stage" id="stage">
     <div class="scene" id="scene">
     <canvas id="orbit" aria-hidden="true"></canvas>
@@ -346,10 +352,9 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
       <div class="phone-tilt" id="tilt">
         <div class="phone">
           <div class="screen" id="screen">
-            <img class="scr on" id="scrA" src="assets/scr-online-home.jpg" alt="Smart EV Guides online search screen" width="591" height="1280">
-            <img class="scr" id="scrB" alt="" width="591" height="1280">
+            <img class="scr on" id="scrA" src="assets/screens/online.png" alt="Smart EV Guides online search screen" loading="lazy" width="1170" height="2532">
+            <img class="scr" id="scrB" alt="" width="1170" height="2532">
             <div class="sweep" id="sweep"></div>
-            <div class="island"></div>
           </div>
         </div>
       </div>
@@ -386,15 +391,15 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     <div class="two">
       <div class="card" data-r>
         <div class="badge g"><i></i>Offline catalog</div>
-        <h3>Browse 500+ EVs with zero signal</h3>
+        <h3>Browse the offline catalog without a signal</h3>
         <p>The core catalog lives on the device. Scroll makes and models, or search <em>“cut zones Model 3”</em> in a dead zone, a parking garage, or out on a rural highway. Download extra guides ahead of time and they stay put.</p>
-        <div class="shot"><img src="assets/app-offline-catalog.jpg" alt="Offline vehicle catalog" width="591" height="1280" loading="lazy"></div>
+        <div class="shot"><img src="assets/offline-home.png" alt="Offline vehicle catalog" width="1170" height="2532" loading="lazy"></div>
       </div>
       <div class="card" data-r style="--d:.1s">
         <div class="badge rd"><i></i>Online AI search</div>
         <h3>Ask in plain language, get the source</h3>
         <p>Speak naturally — <em>“The Ioniq 5 is on fire, what do I do?”</em> Answers are pulled straight from the manufacturer's official ERG and rescue sheets. Every result is <em>source-linked</em>, never generated.</p>
-        <div class="shot"><img src="assets/app-online-ioniq-answer.jpg" alt="Online sourced answer for a Hyundai Ioniq 5" width="591" height="1280" loading="lazy"></div>
+        <div class="shot"><img src="assets/screens/ioniq-5-answer.png" alt="Online sourced answer for a Hyundai Ioniq 5" width="1170" height="2532" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -411,7 +416,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
       <div class="card" data-r>
         <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
         <h3>Straight from the manufacturer</h3>
-        <p>Every answer links back to the official ERG page it came from. No hallucinations — just the source document, on screen.</p>
+        <p>Open the manufacturer’s guide from a sourced answer to check the original text and diagrams.</p>
         <div class="k">Sourced answers</div>
       </div>
       <div class="card" data-r style="--d:.06s">
@@ -423,7 +428,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
       <div class="card hl" data-r style="--d:.12s">
         <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1-3.7 2-4.7 0 2 1 3.2 2 3.2 0-3-1-5.5 1-9z"/></svg></div>
         <h3>Tuned for the scene</h3>
-        <p>One tap to a high-visibility, low-distraction view built for night scenes, gloved hands, and adrenaline.</p>
+        <p>Switch to Incident Mode for a dark screen and high-contrast controls in low light.</p>
         <div class="k">Incident mode</div>
       </div>
       <div class="card" data-r>
@@ -449,33 +454,33 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 </section>
 
 <!-- ===== GALLERY ===== -->
-<section class="blk" style="padding-top:30px;padding-bottom:90px">
+<section id="screenshots" class="blk" style="padding-top:30px;padding-bottom:90px">
   <div class="wrap">
     <div class="head c" data-r>
       <div class="eyebrow">In the field</div>
       <h2>From the catalog to the cut zone.</h2>
-      <p>The same answer, daytime or dark. Incident Mode flips the whole app to a high-contrast view for low-light scenes.</p>
+      <p>Explore vehicle searches, source diagrams and Incident Mode in the app.</p>
     </div>
   </div>
   <div class="gal" data-r>
     <div class="gal-track" id="gal" tabindex="0" aria-label="App screenshots, scroll sideways">
-      <img src="assets/app-offline-catalog.jpg" alt="Offline vehicle catalog" width="591" height="1280" loading="lazy">
-      <img src="assets/app-online-home.jpg" alt="Online source-linked search" width="591" height="1280" loading="lazy">
-      <img src="assets/app-online-ioniq-answer.jpg" alt="Source-backed Hyundai Ioniq 5 answer" width="591" height="1280" loading="lazy">
-      <img src="assets/app-tesla-procedures.jpg" alt="Tesla Model S emergency procedures" width="591" height="1280" loading="lazy">
-      <img src="assets/app-tesla-source-answer.jpg" alt="Tesla Model S source-highlighted answer" width="591" height="1280" loading="lazy">
-      <img src="assets/app-erg-viewer.jpg" alt="Manufacturer emergency response guide viewer" width="591" height="1280" loading="lazy">
-      <img src="assets/app-ev-intel.jpg" alt="EV Intel news feed" width="591" height="1280" loading="lazy">
-      <img src="assets/app-plate-vin.jpg" alt="Plate and VIN lookup" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-f150-hv.jpg" alt="Ford F-150 Lightning disable high voltage" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-silverado-cut.jpg" alt="Chevrolet Silverado EV cut zones" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-powerwall-shutdown.jpg" alt="Tesla Powerwall emergency shutdown" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-q8-etron-hv.jpg" alt="Audi Q8 e-tron disable high voltage in incident mode" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-polestar4-tow.jpg" alt="Polestar 4 towing guidelines" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-model3-fire.jpg" alt="Tesla Model 3 fire response" width="591" height="1280" loading="lazy">
-      <img src="assets/scr-r1t-cut.jpg" alt="Rivian R1T cut zones" width="591" height="1280" loading="lazy">
-      <img src="assets/app-offline-dark.jpg" alt="Incident mode offline catalog" width="591" height="1280" loading="lazy">
-      <img src="assets/app-online-dark.jpg" alt="Incident mode online search" width="591" height="1280" loading="lazy">
+      <img src="assets/offline-home.png" alt="Offline vehicle catalog" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/online.png" alt="Online source-linked search" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/ioniq-5-answer.png" alt="Source-backed Hyundai Ioniq 5 answer" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/model-s-procedures.png" alt="Tesla Model S emergency procedures" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/model-s-answer.png" alt="Tesla Model S source-highlighted answer" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/model-3-guide.png" alt="Manufacturer emergency response guide viewer" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/ev-intel.png" alt="EV Intel news feed" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/lookup.png" alt="Plate and VIN lookup" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/lightning.png" alt="Ford F-150 Lightning disable high voltage" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/silverado.png" alt="Chevrolet Silverado EV cut zones" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/powerwall-shutdown.png" alt="Tesla Powerwall emergency shutdown" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/q8.png" alt="Audi Q8 e-tron disable high voltage in incident mode" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/polestar.png" alt="Polestar 4 towing guidelines" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/model-3-fire.png" alt="Tesla Model 3 fire response" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/rivian.png" alt="Rivian R1T cut zones" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/incident-catalog.png" alt="Incident mode offline catalog" width="1170" height="2532" loading="lazy">
+      <img src="assets/screens/incident-online.png" alt="Incident mode online search" width="1170" height="2532" loading="lazy">
     </div>
     <div class="gal-nav"><button type="button" id="galPrev" aria-label="Previous screenshots">←</button><button type="button" id="galNext" aria-label="Next screenshots">→</button></div>
     </div>
@@ -490,7 +495,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         <div>
           <div class="badge rd"><i></i>For fire &amp; EMS departments</div>
           <h2>Equip every rig —<br>not just one phone.</h2>
-          <p class="d">Department licensing puts Smart EV Guides on your whole crew, unlocks license-plate lookup, and gives you a web link to drop onto the MDCs in your rigs. Flat-rate — no per-seat math.</p>
+          <p class="d">Department licensing puts Smart EV Guides on your whole crew, unlocks license-plate lookup, and gives you a web link to drop onto the MDCs in your rigs. Annual pricing is based on the number of devices.</p>
           <div class="checks">
             <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fleet-wide access</b> for every member, every shift.</span></div>
             <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>License-plate lookup</b> to ID the EV fast.</span></div>
@@ -502,7 +507,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
             <span>Free 30-day trial · No PO required</span>
           </div>
         </div>
-        <div class="dept-img"><img src="assets/app-offline-dark.jpg" alt="Incident mode on a department device" width="591" height="1280" loading="lazy"></div>
+        <div class="dept-img"><img src="assets/screens/incident-lightning.png" alt="Ford F-150 Lightning source pages in Incident Mode" width="1170" height="2532" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -603,8 +608,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 
   /* ---------- nav ---------- */
   const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
 
   /* ---------- in-page links: land each section title just below the fixed nav ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -691,30 +695,30 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
     search: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     doc: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>')
   };
-  // Every node is a real screen from the app. frames play in order (e.g. menu -> scanning -> answer).
+  // Every node is a real screen from the app. frames play in order (e.g. menu -> answer).
   const DATA = [
-    {ring:0, ic:'truck',  lb:'F-150 Lightning', name:'Ford F-150 Lightning',  topic:'Disable high voltage', frames:['scr-f150-hv']},
-    {ring:0, ic:'car',    lb:'Ioniq 5',         name:'Hyundai Ioniq 5',       topic:'Disable high voltage', frames:['app-online-ioniq-answer']},
-    {ring:0, ic:'battery',lb:'Powerwall',       name:'Tesla Powerwall',       topic:'Shut off power',       frames:['scr-powerwall-menu','scr-powerwall-scanning','scr-powerwall-shutdown'], alt:1},
-    {ring:0, ic:'search', lb:'Ask anything',    name:'Online search',         topic:'Plain-language questions', frames:['scr-online-home'], alt:1},
-    {ring:0, ic:'car',    lb:'Model S',         name:'Tesla Model S',         topic:'Disable high voltage', frames:['app-tesla-procedures','app-tesla-source-answer']},
-    {ring:0, ic:'car',    lb:'Model 3',         name:'Tesla Model 3',         topic:'Fire response',        frames:['scr-model3-fire']},
-    {ring:1, ic:'truck',  lb:'Silverado EV',    name:'Chevrolet Silverado EV',topic:'Cut zones',            frames:['scr-silverado-cut']},
-    {ring:1, ic:'news',   lb:'EV Intel',        name:'EV Intel feed',         topic:'Recalls & field reports', frames:['scr-ev-intel'], alt:1},
-    {ring:1, ic:'car',    lb:'Cayenne Electric',name:'Porsche Cayenne Electric', topic:'Disable high voltage', frames:['scr-cayenne-hv','scr-cayenne-summary']},
-    {ring:1, ic:'sun',    lb:'Solar Roof',      name:'Tesla Solar Roof',      topic:'Smoking or damaged',   frames:['scr-solar-roof'], alt:1},
-    {ring:1, ic:'car',    lb:'Audi e-tron',     name:'Audi e-tron',           topic:'Fire response',        frames:['scr-audi-etron-fire']},
-    {ring:1, ic:'plate',  lb:'Plate / VIN',     name:'Plate / VIN lookup',    topic:'Identify the vehicle', frames:['app-plate-vin','scr-plate-result'], alt:1},
-    {ring:1, ic:'truck',  lb:'R1T',             name:'Rivian R1T',            topic:'Cut zones',            frames:['scr-r1t-cut']},
-    {ring:1, ic:'car',    lb:'BYD Seal',        name:'BYD Seal',              topic:'Fire response',        frames:['scr-byd-seal-fire']},
-    {ring:2, ic:'bus',    lb:'RIDE Dreamer',    name:'RIDE Dreamer school bus', topic:'Extrication',        frames:['scr-ride-dreamer']},
-    {ring:2, ic:'car',    lb:'Q8 e-tron',       name:'Audi Q8 e-tron',        topic:'Disable high voltage', frames:['scr-q8-etron-hv']},
-    {ring:2, ic:'list',   lb:'Offline catalog', name:'Offline catalog',       topic:'Works with zero signal', frames:['app-offline-catalog'], alt:1},
-    {ring:2, ic:'car',    lb:'Polestar 4',      name:'Polestar 4',            topic:'Towing',               frames:['scr-polestar4-tow']},
-    {ring:2, ic:'moon',   lb:'Incident mode',   name:'Incident mode',         topic:'High contrast for night scenes', frames:['app-offline-dark'], alt:1},
-    {ring:2, ic:'doc',    lb:'ERG viewer',      name:'Manufacturer ERG',      topic:'The full source guide', frames:['app-erg-viewer'], alt:1},
-    {ring:2, ic:'car',    lb:'Mach-E',          name:'Ford Mustang Mach-E',   topic:'Extrication',          frames:['scr-mache-extrication']},
-    {ring:2, ic:'car',    lb:'EV6',             name:'Kia EV6',               topic:'Access occupants',     frames:['scr-ev6-occupants']}
+    {ring:0, ic:'truck',  lb:'F-150 Lightning', name:'Ford F-150 Lightning',  topic:'Disable high voltage', frames:['screens/lightning.png']},
+    {ring:0, ic:'car',    lb:'Ioniq 5',         name:'Hyundai Ioniq 5',       topic:'Disable high voltage', frames:['screens/ioniq-5-answer.png']},
+    {ring:0, ic:'battery',lb:'Powerwall',       name:'Tesla Powerwall',       topic:'Shut off power',       frames:['screens/powerwall.png','screens/powerwall-shutdown.png'], alt:1},
+    {ring:0, ic:'search', lb:'Ask anything',    name:'Online search',         topic:'Plain-language questions', frames:['screens/online.png'], alt:1},
+    {ring:0, ic:'car',    lb:'Model S',         name:'Tesla Model S',         topic:'Disable high voltage', frames:['screens/model-s-procedures.png','screens/model-s-answer.png','screens/model-s-source.png']},
+    {ring:0, ic:'car',    lb:'Model 3',         name:'Tesla Model 3',         topic:'Fire response',        frames:['screens/model-3-fire.png']},
+    {ring:1, ic:'truck',  lb:'Silverado EV',    name:'Chevrolet Silverado EV',topic:'Cut zones',            frames:['screens/silverado.png']},
+    {ring:1, ic:'news',   lb:'EV Intel',        name:'EV Intel feed',         topic:'Recalls & field reports', frames:['screens/ev-intel.png'], alt:1},
+    {ring:1, ic:'car',    lb:'Cayenne Electric',name:'Porsche Cayenne Electric', topic:'Disable high voltage', frames:['screens/cayenne-procedures.png','screens/cayenne.png']},
+    {ring:1, ic:'sun',    lb:'Solar Roof',      name:'Tesla Solar Roof',      topic:'Smoking or damaged',   frames:['screens/solar-roof.png'], alt:1},
+    {ring:1, ic:'car',    lb:'Audi e-tron',     name:'Audi e-tron',           topic:'Fire response',        frames:['screens/e-tron.png']},
+    {ring:1, ic:'plate',  lb:'Plate / VIN',     name:'Plate / VIN lookup',    topic:'Identify the vehicle', frames:['screens/lookup.png','screens/lookup-result.png'], alt:1},
+    {ring:1, ic:'truck',  lb:'R1T',             name:'Rivian R1T',            topic:'Cut zones',            frames:['screens/rivian.png']},
+    {ring:1, ic:'car',    lb:'BYD Seal',        name:'BYD Seal',              topic:'Fire response',        frames:['screens/byd.png']},
+    {ring:2, ic:'bus',    lb:'RIDE Dreamer',    name:'RIDE Dreamer school bus', topic:'Disable high voltage', frames:['screens/dreamer.png']},
+    {ring:2, ic:'car',    lb:'Q8 e-tron',       name:'Audi Q8 e-tron',        topic:'Disable high voltage', frames:['screens/q8.png']},
+    {ring:2, ic:'list',   lb:'Offline catalog', name:'Offline catalog',       topic:'Works with zero signal', frames:['offline-home.png'], alt:1},
+    {ring:2, ic:'car',    lb:'Polestar 4',      name:'Polestar 4',            topic:'Towing',               frames:['screens/polestar.png']},
+    {ring:2, ic:'moon',   lb:'Incident mode',   name:'Incident mode',         topic:'High contrast for night scenes', frames:['screens/incident-catalog.png'], alt:1},
+    {ring:2, ic:'doc',    lb:'ERG viewer',      name:'Manufacturer ERG',      topic:'The full source guide', frames:['screens/model-3-guide.png'], alt:1},
+    {ring:2, ic:'car',    lb:'Mach-E',          name:'Ford Mustang Mach-E',   topic:'Access occupants',     frames:['screens/mach-e.png']},
+    {ring:2, ic:'car',    lb:'EV6',             name:'Kia EV6',               topic:'Access occupants',     frames:['screens/ev6.png']}
   ];
   const SPEED = [0.05, 0.034, 0.024];
   const count = [0,0,0], tot = [0,0,0]; DATA.forEach(d => tot[d.ring]++);
@@ -741,8 +745,15 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
   nodes.forEach(n => { n.m = n.label in MOBILE_SET ? MOBILE_SET[n.label] : -1; n.off = false; });
   nodes.forEach(n => { if (n.m >= 0) n.mi = mcount[n.m]++; });
   nodes.forEach(n => { n.mphase = n.m >= 0 ? (n.mi / mcount[n.m]) * Math.PI*2 + n.m*1.1 + .3 : 0; });
-  // preload every screen so swaps are instant
-  DATA.forEach(d => d.frames.forEach(f => { const im = new Image(); im.src = `assets/${f}.jpg`; }));
+  // On small screens show the selected example without the orbit.
+  const choices = document.querySelectorAll('.examples button');
+  const example = document.querySelector('.examples img');
+  choices.forEach(button => button.addEventListener('click', () => {
+    choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    example.src = 'assets/' + button.dataset.src;
+    example.alt = button.textContent + ' screen';
+    track('demo_selected', {example: button.textContent});
+  }));
 
   const stars = Array.from({length: 140}, () => ({x: Math.random(), y: Math.random(), z: Math.random()*1.2 + .2, p: Math.random()*6.28}));
 
@@ -782,11 +793,12 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
 
   const beams = [];
   function fire(n){
-    if (!n) return;
+    if (!n || RM || !running || mobile) return;
     beams.push({n, t0: performance.now()});
   }
 
-  let last = performance.now(), T = 0, OT = 0, spd = 1, spdTarget = 1, running = true, cur = null, overNode = false;
+  let last = performance.now(), T = 0, OT = 0, spd = 1, spdTarget = 1, running = false, cur = null, overNode = false;
+  let frameId = 0;
   function frame(now){
     const dt = Math.min(0.05, (now - last)/1000); last = now; T += dt;
     spd += (spdTarget - spd) * Math.min(1, dt*5); OT += dt*spd;
@@ -864,18 +876,29 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx,hy,14,0,6.283); ctx.fill();
       }
     }
-    if (running && !RM) requestAnimationFrame(frame);
+    if (running && !RM) frameId = requestAnimationFrame(frame);
   }
-  // width-only: on phones the URL bar collapsing fires height-only resizes while scrolling; rebuilding the canvas then makes the orbit flash
-  let lastIW = innerWidth;
-  resize(); addEventListener('resize', () => { if (innerWidth !== lastIW){ lastIW = innerWidth; resize(); } }); addEventListener('load', () => setTimeout(resize, 1900));   // re-measure after the entrance animation
-  if (RM){ T = 2; frame(performance.now()); }
-  else {
-    new IntersectionObserver(([e]) => {
-      const was = running; running = e.isIntersecting;
-      if (running && !was){ last = performance.now(); requestAnimationFrame(frame); }
+  function layoutOrbit() {
+    resize();
+    if (RM && !mobile) {
+      T = 2;
+      frame(performance.now());
+    }
+  }
+  layoutOrbit();
+  new ResizeObserver(layoutOrbit).observe(stage);
+  if (!RM) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === running) return;
+      running = entry.isIntersecting;
+      if (running) {
+        last = performance.now();
+        frameId = requestAnimationFrame(frame);
+      } else {
+        cancelAnimationFrame(frameId);
+        beams.length = 0;
+      }
     }).observe(stage);
-    requestAnimationFrame(frame);
   }
 
   // phone tilt toward pointer
@@ -895,9 +918,10 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
   let front = scrA, back = scrB, token = 0, userAt = 0;
 
   let showId = 0;
+  let pendingFrames = [];
   function show(src, alt){
-    const url = `assets/${src}.jpg`;
-    if (front.getAttribute('src') === url) return;
+    const url = 'assets/' + src;
+    if (front.getAttribute('src') === url) { ++showId; return; }
     const id = ++showId, img = back;
     img.onload = null;                       // drop any stale handler from an earlier swap
     img.src = url; img.alt = alt;
@@ -914,16 +938,19 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
   function select(n, byUser){
     if (byUser) userAt = performance.now();
     if (n === cur){ fire(n); cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); return; }
+    pendingFrames.forEach(clearTimeout);
     cur = n; const my = ++token;
+    ++showId; // An earlier image may still be downloading.
     capt.innerHTML = `<b>${n.topic}</b> · ${n.name}`;
     cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
     fire(n);
-    n.frames.forEach((f, k) => setTimeout(() => { if (my === token) show(f, `${n.name}: ${n.topic}`); }, k === 0 ? 350 : 350 + k*1500));
+    pendingFrames = n.frames.map((f, k) => setTimeout(() => { if (my === token) show(f, `${n.name}: ${n.topic}`); }, k === 0 ? 350 : 350 + k*1500));
   }
 
   // orbit_node_select: once per node per page view (hover sweeps would otherwise flood events); autoplay isn't counted
   const orbitSeen = new Set();
   const pick = (n, method) => {
+    if (method === 'click') track('demo_selected', {example: n.name});
     if (!orbitSeen.has(n)) { orbitSeen.add(n); track('orbit_node_select', {node: n.name, topic: n.topic, method, nodes_explored: orbitSeen.size}); }
     select(n, true);
   };
@@ -947,7 +974,7 @@ footer .wrap{padding-top:56px;padding-bottom:40px}
         if (visible(n) && n !== cur){ idx = (idx + k + 1) % nodes.length; select(n, false); return; }
       }
     }, 4800);
-    setTimeout(() => { const n = nodes.find(n => n.label === 'F-150 Lightning'); if (n && !cur) select(n, false); }, 1600);
+    setTimeout(() => { const n = nodes.find(n => n.label === 'F-150 Lightning'); if (n && !cur && running && !mobile) select(n, false); }, 1600);
   }
 })();
 </script>

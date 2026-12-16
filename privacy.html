@@ -34,27 +34,24 @@
 .hv2:hover{color:#F7F2E8 !important}
 .hv3:hover{color:#F7F2E8 !important}
 </style>
-<script src="/ph.js" async></script>
+<script src="/ph.js?v=2ecf0f4fd7b4" async></script>
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
 </head>
 <body>
-<div style="font-family:'Geist',system-ui,sans-serif; color:#F4F2EF; background:#060606; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased;">
+<div style="font-family:'Geist',system-ui,sans-serif; color:#F4F2EF; background:#060606; min-height:100vh; overflow-x:clip; -webkit-font-smoothing:antialiased;">
   
 
-  <header style="position:sticky; top:0; z-index:50; background:rgba(6,6,6,0.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,0.09);">
-    <div style="max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
-      <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
-        <span style="width:38px; height:38px; border-radius:10px; background:#0B0B0B; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,0.22); flex:0 0 auto;">
-          <img src="assets/5c214be88758.png" alt="Smart EV Guides" style="width:100%; height:100%; object-fit:contain;">
-        </span>
-        <span style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:20px; letter-spacing:-0.01em;">Smart EV Guides</span>
-      </a>
-      <nav style="display:flex; align-items:center; gap:28px;">
-        <a href="index.html#features" style="text-decoration:none; color:#C9C4BD; font-size:14.5px; font-weight:500;" class="navWide">Features</a>
-        <a href="support.html" style="text-decoration:none; color:#C9C4BD; font-size:14.5px; font-weight:500;" class="navWide">Support</a>
-        <a class="hv0" href="departments.html" style="text-decoration:none; background:#E5322B; color:#fff; font-size:14px; font-weight:600; padding:10px 18px; border-radius:999px;">For departments</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-head" id="nav">
+  <div class="site-bar">
+    <a class="site-name" href="index.html"><img src="assets/5c214be88758.png" alt="">Smart EV Guides</a>
+    <nav aria-label="Main"><a href="index.html">Overview</a><a href="departments.html">Departments</a><a href="support.html">Support</a></nav>
+    <a class="site-download" href="index.html#get">Get the app</a>
+    <details><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <nav aria-label="Mobile"><a href="index.html">Overview</a><a href="departments.html">Departments</a><a href="support.html">Support</a></nav>
+    </details>
+  </div>
+</header>
 
   <article style="max-width:780px; margin:0 auto; padding:60px 24px 80px;">
     <div style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#FF4B42;">Legal</div>
@@ -157,6 +154,7 @@
     <p style="font-size:15.5px; line-height:1.65; color:#9E9992; margin:0 0 12px;">This section applies only to our website, smartevguides.com — not to the App, which contains no analytics SDK. To understand how visitors find and use the site, we use PostHog, an analytics provider that processes this data on our behalf in the United States. When you visit the site, PostHog records:</p>
     <ul style="font-size:15px; line-height:1.7; color:#9E9992; margin:0 0 12px; padding-left:22px;">
       <li>the pages you view, how long you stay, and the links and buttons you click (for example, an App Store or Google Play button);</li>
+      <li>on the department order page, device count ranges and actions such as requesting an invoice, printing an estimate or opening checkout, without the contents of your email or your payment details;</li>
       <li>the site that referred you, and your browser, device type, and screen size;</li>
       <li>your IP address, which is used to estimate your approximate location (city or country).</li>
     </ul>

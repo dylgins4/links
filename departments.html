@@ -50,31 +50,28 @@
 .hv7:hover{color:#F7F2E8 !important}
 .hv8:hover{color:#F7F2E8 !important}
 </style>
-<script src="/ph.js" async></script>
+<script src="/ph.js?v=2ecf0f4fd7b4" async></script>
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
 </head>
 <body>
-<div style="font-family:'Geist',system-ui,sans-serif; color:#F4F2EF; background:#060606; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased;">
+<div style="font-family:'Geist',system-ui,sans-serif; color:#F4F2EF; background:#060606; min-height:100vh; overflow-x:clip; -webkit-font-smoothing:antialiased;">
   
 
   <!-- NAV -->
-  <header style="position:sticky; top:0; z-index:50; background:rgba(6,6,6,0.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,0.09);">
-    <div style="max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
-      <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
-        <span style="width:38px; height:38px; border-radius:10px; background:#0B0B0B; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,0.22); flex:0 0 auto;">
-          <img src="assets/5c214be88758.png" alt="Smart EV Guides" style="width:100%; height:100%; object-fit:contain;">
-        </span>
-        <span style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:20px; letter-spacing:-0.01em;">Smart EV Guides</span>
-      </a>
-      <nav style="display:flex; align-items:center; gap:28px;">
-        <a href="index.html#features" style="text-decoration:none; color:#C9C4BD; font-size:14.5px; font-weight:500;" class="navWide">Features</a>
-        <a href="support.html" style="text-decoration:none; color:#C9C4BD; font-size:14.5px; font-weight:500;" class="navWide">Support</a>
-        <a class="hv0" href="mailto:support@smartevguides.com?subject=Department%20licensing%20%E2%80%94%20Smart%20EV%20Guides" style="text-decoration:none; background:#E5322B; color:#F7F2E8; font-size:14px; font-weight:600; padding:10px 18px; border-radius:999px;">Contact sales</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-head" id="nav">
+  <div class="site-bar">
+    <a class="site-name" href="index.html"><img src="assets/5c214be88758.png" alt="">Smart EV Guides</a>
+    <nav aria-label="Main"><a href="index.html">Overview</a><a href="departments.html" aria-current="page">Departments</a><a href="support.html">Support</a></nav>
+    <a class="site-download" href="index.html#get">Get the app</a>
+    <details><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <nav aria-label="Mobile"><a href="index.html">Overview</a><a href="departments.html" aria-current="page">Departments</a><a href="support.html">Support</a></nav>
+    </details>
+  </div>
+</header>
 
   <!-- HERO -->
-  <section style="border-bottom:1px solid rgba(255,255,255,0.07);">
+  <section id="overview" style="border-bottom:1px solid rgba(255,255,255,0.07);">
     <div style="max-width:1180px; margin:0 auto; padding:64px 24px 56px; display:grid; grid-template-columns:1.08fr 0.92fr; gap:56px; align-items:center;" class="heroGrid">
       <div>
         <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#FF4B42; background:rgba(192,50,44,0.08); border:1px solid rgba(192,50,44,0.22); padding:7px 14px; border-radius:999px;">
@@ -82,7 +79,7 @@
           For fire &amp; EMS departments
         </div>
         <h1 style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:clamp(38px,5vw,62px); line-height:1.04; letter-spacing:-0.045em; margin:22px 0 0;">Put the right EV guide on every rig.</h1>
-        <p style="font-size:18px; line-height:1.55; color:#9E9992; max-width:520px; margin:22px 0 0;">Department licensing deploys Smart EV Guides across your whole crew, unlocks license-plate lookup, and gives you a web link you can drop straight onto the MDCs in your rigs. One flat rate — no per-seat math, no purchase order gymnastics.</p>
+        <p style="font-size:18px; line-height:1.55; color:#9E9992; max-width:520px; margin:22px 0 0;">Department licensing deploys Smart EV Guides across your whole crew, unlocks license-plate lookup, and gives you a web link you can drop straight onto the MDCs in your rigs. Pay annually per device by card or purchase order.</p>
         <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:30px;">
           <a class="hv1" href="mailto:support@smartevguides.com?subject=Department%20licensing%20%E2%80%94%20Smart%20EV%20Guides" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#E5322B; color:#fff; font-weight:600; font-size:15px; padding:15px 26px; border-radius:12px;">
             Contact for department licensing <span style="font-size:16px;">→</span>
@@ -91,13 +88,13 @@
         </div>
       </div>
       <div style="display:flex; justify-content:center;">
-        <img src="assets/8def5a740731.jpg" alt="Incident mode on a department device" style="width:100%; max-width:330px; border-radius:28px; box-shadow:0 30px 70px rgba(255,255,255,0.20);">
+        <img src="assets/screens/incident-lightning.png" width="1170" height="2532" alt="Ford F-150 Lightning manufacturer diagrams in Incident Mode" style="width:100%; height:auto; max-width:315px; border-radius:32px; border:1px solid #343438;">
       </div>
     </div>
   </section>
 
   <!-- INCLUDED -->
-  <section style="background:#0A0A0B; border-bottom:1px solid rgba(255,255,255,0.07);">
+  <section id="benefits" style="background:#0A0A0B; border-bottom:1px solid rgba(255,255,255,0.07);">
     <div style="max-width:1180px; margin:0 auto; padding:72px 24px;">
       <div style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#FF4B42;">What licensing includes</div>
       <h2 style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,42px); line-height:1.08; letter-spacing:-0.02em; margin:14px 0 40px; max-width:600px;">Everything in the app, plus the tools a department needs.</h2>
@@ -138,28 +135,28 @@
   </section>
 
   <!-- MDC SPOTLIGHT -->
-  <section>
+  <section id="lookup">
     <div style="max-width:1180px; margin:0 auto; padding:76px 24px;">
       <div style="display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center;" class="mdcGrid">
         <div style="display:flex; justify-content:center;">
-          <img src="assets/37b697e6aa90.jpg" alt="Manufacturer ERG result on screen" style="width:100%; max-width:300px; border-radius:26px; box-shadow:0 26px 60px rgba(255,255,255,0.18);">
+          <img src="assets/screens/lookup-result.png" width="1170" height="2532" loading="lazy" alt="A confirmed Hyundai Ioniq 5 with procedure buttons and a link to the full rescue guide" style="width:100%; height:auto; max-width:300px; border-radius:30px;">
         </div>
         <div>
           <div style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#FF4B42;">From the cab to the cut</div>
-          <h2 style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,44px); line-height:1.06; letter-spacing:-0.02em; margin:14px 0 0; max-width:520px;">The plate goes in. The right guide comes up.</h2>
-          <p style="font-size:16.5px; line-height:1.6; color:#9E9992; max-width:520px; margin:18px 0 0;">License-plate lookup lives in the app's online search. Enter a plate, the app identifies the EV, and routes you to the exact manufacturer ERG page — no make-and-model guessing on a scene. With your MDC link, that same flow is already open on the screen in the rig before you step out.</p>
+          <h2 style="font-family:'Geist',system-ui,sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,44px); line-height:1.06; letter-spacing:-0.02em; margin:14px 0 0; max-width:520px;">Find a rescue guide by plate or VIN.</h2>
+          <p style="font-size:16.5px; line-height:1.6; color:#9E9992; max-width:520px; margin:18px 0 0;">When a badge is missing or unreadable, use the Online tab to look up the vehicle.</p>
           <div style="display:grid; gap:14px; margin-top:28px; max-width:480px;">
             <div style="display:flex; gap:14px; align-items:flex-start;">
               <span style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; color:#E5322B; border:1px solid rgba(192,50,44,0.3); border-radius:8px; padding:4px 9px; flex:0 0 auto;">01</span>
-              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">Enter the plate in online search.</span>
+              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">Enter the plate and state or province, or use the VIN.</span>
             </div>
             <div style="display:flex; gap:14px; align-items:flex-start;">
               <span style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; color:#E5322B; border:1px solid rgba(192,50,44,0.3); border-radius:8px; padding:4px 9px; flex:0 0 auto;">02</span>
-              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">The app identifies the EV type.</span>
+              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">Check the returned vehicle against the one on scene.</span>
             </div>
             <div style="display:flex; gap:14px; align-items:flex-start;">
               <span style="font-family:'Geist Mono',monospace; font-size:12px; font-weight:600; color:#E5322B; border:1px solid rgba(192,50,44,0.3); border-radius:8px; padding:4px 9px; flex:0 0 auto;">03</span>
-              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">It routes to the manufacturer's ERG — sourced and on screen.</span>
+              <span style="font-size:15px; line-height:1.5; color:#C9C4BD;">Choose a procedure or open the full manufacturer guide.</span>
             </div>
           </div>
         </div>
@@ -168,7 +165,7 @@
   </section>
 
   <!-- TRIAL CTA -->
-  <section style="background:#060606;">
+  <section id="trial" style="background:#060606;">
     <div style="max-width:1180px; margin:0 auto; padding:20px 24px 84px;">
       <div style="background:#161618; border-radius:28px; padding:60px clamp(28px,5vw,64px); color:#EDE6D6; position:relative; overflow:hidden; text-align:center;">
         <div style="position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:340px; height:240px; background:radial-gradient(circle,rgba(192,50,44,0.26),transparent 68%);"></div>

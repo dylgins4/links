@@ -1,20 +1,27 @@
 (function () {
   "use strict";
   // Display only. Must match Stripe price price_1UdvD3LLmx5C29mwSsMc44ob (graduated, USD, yearly).
-  // The Stripe payment link enforces min 2 / max 1000 devices; above that we quote.
   // Checkout worker (EV_app/online/checkout-worker) opens Stripe with the chosen device count.
   var CHECKOUT = "https://sevg-checkout.dylan-ginsber.workers.dev/checkout";
   var TIERS = [[10, 25], [25, 23], [50, 21], [100, 19], [Infinity, 17]], MIN = 2, MAX = 1000;
   var el = function (id) { return document.getElementById(id); };
-  var input = el("devices"), slider = el("slider");
-  if (!input) return;
-  var fmt = function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
-
-  if (/[?&]paid=1\b/.test(location.search)) {
-    el("paid").classList.add("on");
-    if (window.posthog) posthog.capture("department_checkout_completed");
+  const input = el("devices");
+  const params = new URLSearchParams(location.search);
+  // Analytics is optional. A delayed or failed loader must never block the order.
+  function track(name, data) {
+    try { window.posthog?.capture?.(name, data); } catch (_) {}
   }
-
+  function initialEvent(name, data) {
+    if (window.posthog?.capture) track(name, data);
+    else document.addEventListener("site-analytics-ready", () => track(name, data), { once: true });
+  }
+  if (params.get("paid") === "1") {
+    el("pricing").hidden = true;
+    el("returned").hidden = false;
+    initialEvent("department_checkout_returned");
+    return;
+  }
+  const fmt = n => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
   var lo = 1;
   el("rates").innerHTML = TIERS.map(function (t, i) {
     var r = '<tr data-i="' + i + '"><td>' + (i === 0 ? MIN : lo) + (t[0] === Infinity ? "+" : "–" + t[0]) + "</td><td>$" + t[1] + "</td></tr>";
@@ -30,35 +37,68 @@
     }
     return { total: total, rows: rows };
   }
-  function render(n, src) {
-    var over = n > MAX, hits = {};
-    el("priced").style.display = over ? "none" : "";
-    el("quote").classList.toggle("on", over);
-    if (src !== "slider") slider.value = Math.min(n, +slider.max);
-    if (src !== "input") input.value = n;
-    if (!over) {
-      var p = price(n);
-      el("amt").textContent = fmt(p.total);
-      el("avg").textContent = fmt(Math.round(p.total / n * 100) / 100) + " per device on average";
-      el("breakdown").innerHTML = p.rows.length > 1 ? p.rows.map(function (r) {
-        return "<li><span>" + r.units + " × $" + r.rate + " (" + r.lo + "–" + r.hi + ")</span><span>" + fmt(r.units * r.rate) + "</span></li>";
-      }).join("") : "";
-      p.rows.forEach(function (r) { hits[r.i] = 1; });
-      el("checkout").href = CHECKOUT + "?qty=" + n;
-    }
-    [].forEach.call(document.querySelectorAll("#rates tr"), function (tr) {
-      tr.classList.toggle("hit", over ? +tr.dataset.i === TIERS.length - 1 : !!hits[tr.dataset.i]);
-    });
+  function quantity() {
+    const value = input.value.trim();
+    return /^\d+$/.test(value) && Number.isSafeInteger(+value) ? +value : NaN;
   }
-  function clean(v) { v = Math.floor(Number(v)); return isFinite(v) && v >= MIN ? v : MIN; }
-  input.addEventListener("input", function () { if (input.value !== "" && +input.value >= MIN) render(clean(input.value), "input"); });
-  input.addEventListener("blur", function () { render(clean(input.value)); });
-  slider.addEventListener("input", function () { render(clean(slider.value), "slider"); });
-  el("minus").addEventListener("click", function () { render(Math.max(MIN, clean(input.value) - 1)); });
-  el("plus").addEventListener("click", function () { render(clean(input.value) + 1); });
-  el("checkout").addEventListener("click", function () {
-    var n = clean(input.value);
-    if (window.posthog) posthog.capture("department_checkout_click", { devices: n, annual_usd: price(n).total });
-  });
-  render(clean(input.value));
+
+  function render() {
+    const n = quantity();
+    const invalid = !(n >= MIN);
+    el("error").textContent = invalid ? "Enter a whole number of 2 or more." : "";
+    input.setAttribute("aria-invalid", String(invalid));
+    el("minus").disabled = invalid || n === MIN;
+    el("priced").hidden = invalid || n > MAX;
+    el("quote").hidden = invalid || n <= MAX;
+    if (el("priced").hidden) {
+      el("checkout").removeAttribute("href");
+      el("invoice").removeAttribute("href");
+      return;
+    }
+    const { rows, total } = price(n);
+    el("breakdown").innerHTML = rows.map(r =>
+      '<div>' + r.units + ' × ' + fmt(r.rate) + '<span>' + fmt(r.units * r.rate) + '</span></div>'
+    ).join("");
+    el("amt").textContent = fmt(total);
+    el("avg").textContent = n + " devices · " + fmt(total / n) + " each on average";
+    el("checkout").href = CHECKOUT + "?qty=" + n;
+    const body = "Department: \r\nDevices: " + n + "\r\nAnnual estimate: " + fmt(total) +
+      " USD before tax\r\nPO number (if any): \r\nBilling contact: ";
+    el("invoice").href = "mailto:support@smartevguides.com?subject=Department%20license%20invoice%20request&body=" + encodeURIComponent(body);
+  }
+
+  const summary = () => {
+    const n = quantity();
+    if (!(n >= MIN) || n > MAX) return { status: n > MAX ? "quote" : "invalid" };
+    const band = TIERS.findIndex(([limit]) => n <= limit);
+    return { device_band: ["2-10", "11-25", "26-50", "51-100", "101-1000"][band] };
+  };
+  let timer;
+  function update() {
+    render();
+    clearTimeout(timer);
+    timer = setTimeout(() => track("department_quantity_changed", summary()), 700);
+  }
+
+  input.disabled = false;
+  if (params.has("devices")) {
+    input.value = params.get("devices");
+    if (!Number.isSafeInteger(quantity())) input.value = "";
+  }
+  input.addEventListener("input", update);
+  input.addEventListener("focus", () => input.select());
+  for (const [id, delta] of [["minus", -1], ["plus", 1]]) {
+    el(id).onclick = () => {
+      input.value = Math.max(MIN, (quantity() || 0) + delta);
+      update();
+    };
+  }
+  el("checkout").onclick = () => track("department_checkout_click", summary());
+  el("invoice").onclick = () => track("department_invoice_click", summary());
+  el("print").onclick = () => {
+    track("department_estimate_print_clicked", summary());
+    window.print();
+  };
+  render();
+  initialEvent("department_estimate_viewed", { ...summary(), prefilled: params.has("devices") });
 })();
